@@ -497,7 +497,7 @@ export function createRenderer(canvas) {
     drawWeather(state);
     context.setTransform(view.scale, 0, 0, view.scale, view.x, view.y);
     if (screen === SCREEN_TITLE) {
-      drawPanel('EMBERFALL VALE', [
+      drawPanel('WICKHOLLOW', [
         'A keeper, a lantern, and three days in a hungry pine vale.',
         'Gather wood, stone, berries and herbs. Build a campfire before dark.',
         'Ember wolves hunt at night — fire keeps them back. Slimes drift by day.',

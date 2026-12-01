@@ -1,4 +1,4 @@
-// Emberfall Vale — the game's rules and state, with no drawing and no
+// Wickhollow — the game's rules and state, with no drawing and no
 // browser in it. step() advances one fixed step from an intent (steering,
 // gather, attack, eat, craft) and returns what happened as bit flags, so
 // the caller can react with sounds without the world knowing about them.

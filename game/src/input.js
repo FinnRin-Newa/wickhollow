@@ -1,4 +1,4 @@
-// Keyboard and pointer input for Emberfall Vale. Held keys give a
+// Keyboard and pointer input for Wickhollow. Held keys give a
 // two-axis steering direction; one-shot presses (start, pause, gather,
 // attack, eat, craft, mute) are queued as bit flags and taken once by the
 // loop, so a press between two frames is never lost and never counted

@@ -1,4 +1,4 @@
-// Emberfall Vale — tuning, palette and world constants.
+// Wickhollow — tuning, palette and world constants.
 // A top-down 2D survival game: gather wood, stone, berries and herbs in a
 // pine vale, craft a campfire, walls and a torch, eat to stay fed, and live
 // through three days while ember wolves hunt at night and spore slimes
@@ -80,4 +80,4 @@ export const PALETTE = {
 };
 
 export const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';
-export const BEST_KEY = 'emberfall-vale.best';
+export const BEST_KEY = 'wickhollow.best';

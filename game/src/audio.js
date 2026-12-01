@@ -68,7 +68,7 @@ export function createAudio() {
     if (musicTimer !== null || !context) return;
     musicTimer = window.setInterval(() => {
       if (muted || document.hidden) return;
-      const night = window.__emberfallNight === true;
+      const night = window.__wickhollowNight === true;
       const scale = night ? NIGHT_MELODY : MELODY;
       const note = scale[step % scale.length];
       step += 1;

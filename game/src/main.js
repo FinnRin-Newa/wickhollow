@@ -1,11 +1,12 @@
-// Boot and the one loop for Emberfall Vale: input is read every frame, the
+// Boot and the one loop for Wickhollow: input is read every frame, the
 // world advances in fixed 1/60 s steps, and the renderer paints what is
 // there. The game moves between title, play, paused, game over and win.
 // ?seed=N fixes the vale. ?shot=day|night|storm (with &seed=N) stages that
 // scene instead of running the loop, paints it twice and sets
-// window.__shotReady for a screenshot. Add &dl=1-day.jpg (etc.) and the
-// staged frame downloads itself as a 1280x800 JPEG, straight from the
-// canvas — the shot the entry ships is the game's own render, unedited.
+// window.__shotReady for a screenshot. Add &dl=1-day.jpg (etc.) and a
+// Download button appears; clicking it saves the staged frame as a
+// 1280x800 JPEG, straight from the canvas — the shot the entry ships is
+// the game's own render, unedited.
 import { BEST_KEY, STEP } from './config.js';
 import { createRandom } from './random.js';
 import { createWorld, EVENT_CRAFT, EVENT_DENIED, EVENT_EAT, EVENT_GATHER, EVENT_HIT, EVENT_KILL, EVENT_OVER, EVENT_WIN, EVENT_WOLF } from './world.js';
@@ -68,24 +69,33 @@ function runShot(name) {
     if (painted < 2) requestAnimationFrame(paint);
     else {
       window.__shotReady = true;
-      // ?dl=<name>.jpg downloads this exact frame as a JPEG: the canvas
-      // is drawn down to 1280x800 first (the entry's screenshot cap) and
-      // saved straight from the game's own render, unedited.
+      // ?dl=<name>.jpg adds a "Download <name>" button on the page: a real
+      // click on it saves this exact frame as a 1280x800 JPEG, drawn down
+      // from the canvas — the shot the entry ships is the game's own
+      // render, unedited. (An automatic download on load is silently
+      // swallowed by browsers with no user gesture, so it is a button.)
       const dl = params.get('dl');
       if (dl && /^[A-Za-z0-9][A-Za-z0-9._-]*\.jpe?g$/i.test(dl)) {
-        const shotCanvas = document.createElement('canvas');
-        shotCanvas.width = 1280;
-        shotCanvas.height = 800;
-        shotCanvas.getContext('2d').drawImage(canvas, 0, 0, 1280, 800);
-        shotCanvas.toBlob((blob) => {
-          if (!blob) return;
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = dl;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        }, 'image/jpeg', 0.85);
+        const btn = document.createElement('button');
+        btn.id = 'shot-download';
+        btn.textContent = `Download ${dl}`;
+        btn.style.cssText = 'position:fixed;top:12px;right:12px;z-index:10;padding:10px 16px;font:16px sans-serif;cursor:pointer';
+        btn.addEventListener('click', () => {
+          const shotCanvas = document.createElement('canvas');
+          shotCanvas.width = 1280;
+          shotCanvas.height = 800;
+          shotCanvas.getContext('2d').drawImage(canvas, 0, 0, 1280, 800);
+          shotCanvas.toBlob((blob) => {
+            if (!blob) return;
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = dl;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }, 'image/jpeg', 0.85);
+        });
+        document.body.appendChild(btn);
       }
     }
   }
@@ -108,7 +118,7 @@ function runGame() {
     world.reset();
     accumulator = 0;
     screen = SCREEN_PLAY;
-    announce('Playing. Survive three days in Emberfall Vale.');
+    announce('Playing. Survive three days in Wickhollow.');
   }
 
   function endGame(won) {
@@ -167,7 +177,7 @@ function runGame() {
       return;
     }
     const events = world.step(STEP, intentFromInput(actions), false);
-    window.__emberfallNight = world.isNight();
+    window.__wickhollowNight = world.isNight();
     playEventSound(events);
     if (events & EVENT_WIN) endGame(true);
     else if (events & EVENT_OVER) endGame(false);
@@ -200,7 +210,7 @@ function runGame() {
     }
   });
 
-  announce('Emberfall Vale. Press Space or click to start.');
+  announce('Wickhollow. Press Space or click to start.');
   requestAnimationFrame(frame);
 }
 
