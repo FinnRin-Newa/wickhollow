@@ -3,10 +3,10 @@
 // simple autopilot that walks to the nearest resource, gathers it, builds
 // a campfire and a wall, and swings at anything close — so the frame is
 // what a real game looks like, and the same seed always gives the same
-// frame. Day shows gathering and building in sunlight; night shows the
-// campfire, the torch and an ember wolf in the dark; storm shows rain,
-// fog and a slime closing in.
-import { DAY, STEP } from './config.js';
+// frame. Before the frame is taken the keeper is moved to the centre of
+// the vale and the campfire, wall, wolf and slime are placed around them,
+// so all of them are cleanly in frame instead of at a clamped edge.
+import { DAY, STEP, VIEW, WORLD } from './config.js';
 import { SCREEN_PLAY, SCREEN_TITLE } from './render.js';
 
 const DAY_SECONDS = 42;
@@ -63,6 +63,16 @@ function playFor(world, seconds) {
 
 function forceScene(world, name) {
   const state = world.state;
+  // Frame the shot on the player, dead centre of the vale. The autopilot
+  // wanders to a world edge, where the camera clamps and the keeper lands
+  // half-hidden behind a HUD bar (night's keeper was not in frame at
+  // all). Centring first, then placing everything relative to the player,
+  // puts keeper, campfire and threat all cleanly in frame. The HUD
+  // numbers (score, gathered, slain) are still the real autopilot run's.
+  state.player.x = WORLD.width / 2;
+  state.player.y = WORLD.height / 2;
+  state.structures = state.structures.filter((s) => s.kind !== 'campfire' && s.kind !== 'wall');
+  state.enemies = [];
   // Guarantee the screenshot shows every criterion: something gathered,
   // something built, a threat on screen, and food in the bag.
   state.inventory.wood = Math.max(state.inventory.wood, 6);
@@ -86,6 +96,16 @@ function forceScene(world, name) {
   if (name === 'storm') {
     state.weather = 'rain';
     state.weatherTimer = 30;
+    // Rain streaks are drawn from state.rainDrops, which is only filled
+    // when the weather system itself rolls rain mid-game — setting the
+    // weather directly left the list empty, so the first storm shot had
+    // a RAIN banner and no visible rain. Fill it here.
+    state.rainDrops = [];
+    for (let i = 0; i < 90; i += 1) {
+      const j = (i * 2654435761) % 1000 / 1000;
+      const k = (i * 40503) % 1000 / 1000;
+      state.rainDrops.push({ x: j * VIEW.width, y: k * VIEW.height, speed: 420 + j * 220 });
+    }
   }
 }
 
