@@ -62,6 +62,10 @@ function playEventSound(events) {
 
 function runShot(name) {
   const scene = stageShot(name, world);
+  // Snap the camera onto the keeper before the first paint, so the frame
+  // is centred on the player, the campfire and the threats — not on the
+  // empty world origin the eased camera starts at.
+  renderer.snapCamera(world.state);
   let painted = 0;
   function paint() {
     renderer.draw(world.state, scene.screen, scene.best, scene.light);

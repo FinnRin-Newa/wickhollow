@@ -59,6 +59,17 @@ export function createRenderer(canvas) {
     camera.y += (targetY - camera.y) * 0.12;
   }
 
+  // Snap the camera straight onto the player, with no easing. Screenshot
+  // staging paints only twice, so the eased camera would still be sitting
+  // near the world origin while the player is hundreds of pixels away —
+  // that is why the first screenshots showed an empty vale with no keeper,
+  // no campfire and no threat in frame.
+  function snapCamera(state) {
+    const p = state.player;
+    camera.x = Math.max(0, Math.min(WORLD.width - VIEW.width, p.x - VIEW.width / 2));
+    camera.y = Math.max(0, Math.min(WORLD.height - VIEW.height, p.y - VIEW.height / 2));
+  }
+
   /** Convert a screen point (CSS pixels on the canvas) to world coordinates. */
   function screenToWorld(sx, sy) {
     return {
@@ -415,13 +426,17 @@ export function createRenderer(canvas) {
       ['🌿 Herb', inv.herb], ['🍄 Shroom', inv.mushroom],
     ];
     context.fillStyle = PALETTE.panel;
-    context.fillRect(14, VIEW.height - 62, 560, 48);
+    context.fillRect(14, VIEW.height - 62, 600, 48);
     context.strokeStyle = PALETTE.panelEdge;
-    context.strokeRect(14, VIEW.height - 62, 560, 48);
+    context.strokeRect(14, VIEW.height - 62, 600, 48);
     slots.forEach(([label, count], i) => {
-      const x = 26 + i * 110;
+      const x = 26 + i * 118;
+      // The count goes right after the label's measured width, not at a
+      // fixed offset: the emoji in the label is wide, and a fixed offset
+      // drew the count on top of the label's last letters.
       text(label, x, VIEW.height - 32, 15, PALETTE.text);
-      text(`×${count}`, x + 78, VIEW.height - 32, 17, count > 0 ? PALETTE.gold : PALETTE.muted, 'right');
+      const labelWidth = context.measureText(label).width;
+      text(`×${count}`, x + labelWidth + 6, VIEW.height - 32, 17, count > 0 ? PALETTE.gold : PALETTE.muted);
     });
 
     // Craft panel, bottom right.
@@ -520,5 +535,5 @@ export function createRenderer(canvas) {
 
   resize();
   window.addEventListener('resize', resize);
-  return { draw, screenToWorld };
+  return { draw, screenToWorld, snapCamera };
 }
