@@ -3,7 +3,9 @@
 // there. The game moves between title, play, paused, game over and win.
 // ?seed=N fixes the vale. ?shot=day|night|storm (with &seed=N) stages that
 // scene instead of running the loop, paints it twice and sets
-// window.__shotReady for a screenshot.
+// window.__shotReady for a screenshot. Add &dl=1-day.jpg (etc.) and the
+// staged frame downloads itself as a 1280x800 JPEG, straight from the
+// canvas — the shot the entry ships is the game's own render, unedited.
 import { BEST_KEY, STEP } from './config.js';
 import { createRandom } from './random.js';
 import { createWorld, EVENT_CRAFT, EVENT_DENIED, EVENT_EAT, EVENT_GATHER, EVENT_HIT, EVENT_KILL, EVENT_OVER, EVENT_WIN, EVENT_WOLF } from './world.js';
@@ -64,7 +66,28 @@ function runShot(name) {
     renderer.draw(world.state, scene.screen, scene.best, scene.light);
     painted += 1;
     if (painted < 2) requestAnimationFrame(paint);
-    else window.__shotReady = true;
+    else {
+      window.__shotReady = true;
+      // ?dl=<name>.jpg downloads this exact frame as a JPEG: the canvas
+      // is drawn down to 1280x800 first (the entry's screenshot cap) and
+      // saved straight from the game's own render, unedited.
+      const dl = params.get('dl');
+      if (dl && /^[A-Za-z0-9][A-Za-z0-9._-]*\.jpe?g$/i.test(dl)) {
+        const shotCanvas = document.createElement('canvas');
+        shotCanvas.width = 1280;
+        shotCanvas.height = 800;
+        shotCanvas.getContext('2d').drawImage(canvas, 0, 0, 1280, 800);
+        shotCanvas.toBlob((blob) => {
+          if (!blob) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = dl;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }, 'image/jpeg', 0.85);
+      }
+    }
   }
   requestAnimationFrame(paint);
 }
