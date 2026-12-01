@@ -1,4 +1,4 @@
-// Emberfall Vale — a make.fun best-survival-game entry (Node 22, standard
+// Wickhollow — a make.fun best-survival-game entry (Node 22, standard
 // library only). The game is this directory's game/ folder: plain static
 // files a desktop browser loads offline (game/index.html and its ES
 // modules, no library, no network request, synthesised WebAudio sound).

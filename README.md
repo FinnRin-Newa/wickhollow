@@ -1,10 +1,10 @@
-# Emberfall Vale
+# Wickhollow
 
 [![make.fun](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
-[![rank](https://make.fun/badge/best-survival-game-20261130-2200/FinnRin-Newa/emberfall-vale/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
-[![reward](https://make.fun/badge/best-survival-game-20261130-2200/FinnRin-Newa/emberfall-vale/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
+[![rank](https://make.fun/badge/best-survival-game-20261130-2200/FinnRin-Newa/wickhollow/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
+[![reward](https://make.fun/badge/best-survival-game-20261130-2200/FinnRin-Newa/wickhollow/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
 
-Emberfall Vale is an original 2D top-down survival game, built for the
+Wickhollow is an original 2D top-down survival game, built for the
 [make.fun best survival game bounty](https://make.fun/bounty/best-survival-game-20261130-2200).
 You are a hooded keeper with a lantern in a pine vale. Gather wood, stone,
 berries and herbs by day, build a campfire, walls and torches before dark,
